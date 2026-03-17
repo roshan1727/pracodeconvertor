@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         id="WebApp_ID" version="6.0">
+
+    <!-- Exception handler filter -->
+    <filter>
+        <filter-name>ExceptionHandlerFilter</filter-name>
+        <filter-class>com.example.application1.filter.ExceptionHandlerFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>ExceptionHandlerFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- User info servlet -->
+    <servlet>
+        <servlet-name>UserInfoServlet</servlet-name>
+        <servlet-class>com.example.application1.servlet.UserInfoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UserInfoServlet</servlet-name>
+        <url-pattern>/userinfo</url-pattern>
+    </servlet-mapping>
+
+    <!-- Management page servlet -->
+    <servlet>
+        <servlet-name>ManagementPageServlet</servlet-name>
+        <servlet-class>com.example.application1.servlet.ManagementPageServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ManagementPageServlet</servlet-name>
+        <url-pattern>/management</url-pattern>
+    </servlet-mapping>
+
+    <!-- Image servlet -->
+    <servlet>
+        <servlet-name>ImageServlet</servlet-name>
+        <servlet-class>com.example.application1.servlet.ImageServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ImageServlet</servlet-name>
+        <url-pattern>/images</url-pattern>
+    </servlet-mapping>
+
+    <!-- Security configuration: Use XSUAA authentication via approuter -->
+    <login-config>
+        <auth-method>XSUAA</auth-method>
+    </login-config>
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Public Area</web-resource-name>
+            <url-pattern>/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>Everyone</role-name>
+        </auth-constraint>
+    </security-constraint>
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Protected Area</web-resource-name>
+            <url-pattern>/hello-developer</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>Developer</role-name>
+        </auth-constraint>
+    </security-constraint>
+    <security-role>
+        <description>All SAP BTP users</description>
+        <role-name>Everyone</role-name>
+    </security-role>
+    <security-role>
+        <role-name>Developer</role-name>
+    </security-role>
+
+    <!-- DataSource resource reference for Cloud Foundry binding -->
+    <resource-ref>
+        <res-ref-name>jdbc/application1</res-ref-name>
+        <res-type>jakarta.sql.DataSource</res-type>
+    </resource-ref>
+
+    <!-- Connectivity configuration: Use environment/service binding in CF -->
+    <resource-ref>
+        <res-ref-name>connectivityConfiguration</res-ref-name>
+        <res-type>com.sap.cloud.sdk.cloudplatform.connectivity.ConnectivityConfiguration</res-type>
+    </resource-ref>
+
+    <!-- Authentication header provider: Use SAP Cloud SDK for CF -->
+    <resource-ref>
+        <res-ref-name>authenticationHeaderProvider</res-ref-name>
+        <res-type>com.sap.cloud.sdk.cloudplatform.connectivity.AuthenticationHeaderProvider</res-type>
+    </resource-ref>
+
+</web-app>
